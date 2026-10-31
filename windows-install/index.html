@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>myPKA Windows Install</title>
+<style>
+@page{size:Letter portrait;margin:0}
+*{box-sizing:border-box}
+:root{--ink:#1f2933;--mute:#52606d;--line:#cbd2d9;
+--blue:#2f5d8a;--blueb:#e6eef6;--green:#256a41;--greenb:#e4f3ea;--orange:#9a5205;--orangeb:#fdeedc;--purple:#6b4a9e;--purpleb:#efe9f8;--teal:#176a71;--tealb:#e0f3f4;--red:#a63a3a;--redb:#fbe9e9}
+html,body{margin:0;padding:0;background:#fff}
+body{width:8.5in;height:11in;overflow:hidden;padding:0.28in 0.36in 0.45in;font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);font-size:8.6pt;line-height:1.22;position:relative;margin:0 auto}
+.head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:3px}
+h1{margin:0;font-size:17pt;white-space:nowrap;color:var(--blue)}.sub{color:var(--mute);font-size:8.8pt}
+.sec{border-radius:8px;padding:3px 9px 4px;margin-bottom:4px;border-left:6px solid var(--c);background:var(--b)}
+.sec h2{margin:0 0 2px;font-size:10.4pt;color:var(--c);display:flex;align-items:center;gap:6px}
+.n{flex:none;width:18px;height:18px;border-radius:50%;background:var(--c);color:#fff;font-size:9pt;display:inline-flex;align-items:center;justify-content:center}
+.tag{margin-left:auto;font-size:8pt;font-weight:700;color:#fff;background:var(--c);border-radius:10px;padding:1px 7px}
+.blue{--c:var(--blue);--b:var(--blueb)}.green{--c:var(--green);--b:var(--greenb)}.orange{--c:var(--orange);--b:var(--orangeb)}.purple{--c:var(--purple);--b:var(--purpleb)}.teal{--c:var(--teal);--b:var(--tealb)}.red{--c:var(--red);--b:var(--redb)}
+.row{display:flex;gap:6px}.row>*{flex:1;min-width:0}
+kbd{font-family:Consolas,Menlo,monospace;font-size:8.4pt;background:#fff;border:1px solid #9aa5b1;border-bottom-width:3px;border-radius:4px;padding:0 4px;white-space:nowrap}
+code{font-family:Consolas,Menlo,monospace;background:#fff;border:1px solid var(--line);border-radius:4px;padding:0 3px;font-size:8.4pt;white-space:nowrap}
+.cmd{display:flex;align-items:stretch;margin:2px 0;background:#1f2933;border-radius:5px;overflow:hidden;min-width:0}
+.cmd pre{flex:1;margin:0;padding:2px 7px;color:#f5f7fa;font-family:Consolas,Menlo,monospace;font-size:7.4pt;line-height:1.28;white-space:pre;overflow:hidden}
+.cmd button{flex:none;border:0;background:var(--c);color:#fff;font:700 8pt -apple-system,"Segoe UI",sans-serif;padding:0 8px;cursor:pointer}
+.cmd button:focus-visible{outline:2px solid #fff;outline-offset:-3px}
+.pick{display:grid;grid-template-columns:1.7in auto 1fr;gap:8px;align-items:center}
+.pick>div:first-child b{color:var(--c);margin-right:5px}
+.pick .note{font-size:8.2pt}
+.card{background:#fff;border:1.5px solid var(--c);border-radius:7px;padding:3px 7px 4px}
+.card b.t{color:var(--c);font-size:9.6pt;display:block}
+.small{font-size:8pt;color:var(--mute)}
+.tools{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:3px;font-size:8pt}
+.tool{background:#fff;border:1px solid var(--line);border-radius:6px;padding:2px 5px;line-height:1.15}.tool b{display:block;color:var(--c)}
+ul{margin:1px 0 0;padding-left:14px}li{margin-bottom:1px}
+ol{margin:1px 0 0;padding-left:15px}
+.foot{position:absolute;bottom:0.16in;left:0.38in;right:0.38in;font-size:8pt;color:var(--mute);border-top:1px solid var(--line);padding-top:2px;display:flex;justify-content:space-between}
+.ext{color:#0b57d0;text-decoration:underline;font-weight:700;white-space:nowrap}.ext svg{width:10px;height:10px;margin-right:2px;vertical-align:-1px}
+@media screen{body{height:auto;overflow:visible;min-height:0}.foot{position:static;margin-top:8px}.cmd pre{overflow-x:auto}}
+@media print{.cmd button{display:none}}
+@media screen and (max-width:780px){body{width:auto;min-height:0;padding:16px}.row{flex-direction:column}.tools{grid-template-columns:repeat(2,1fr)}.pick{grid-template-columns:1fr;gap:1px;margin-bottom:4px}.head{flex-wrap:wrap}h1{white-space:normal}.foot{position:static;margin-top:8px}}
+</style></head><body>
+<div class="head"><h1>myICOR Scaffold on Windows 11 Installation Guide</h1><span class="sub">about 20&ndash;30 min</span></div>
+
+<div class="sec blue"><h2>Before you start</h2>
+<div class="row"><div><b>You need:</b> Windows 11, internet, your Windows admin password, a free <a class="ext" href="https://github.com"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M7 4.5l1.2-1.2a2.8 2.8 0 0 1 4 4L11 8.500M9 11.500l-1.2 1.2a2.8 2.800 0 0 1-4-4L5 7.500" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>github.com</a> account, and a paid plan for at least one AI: <b>Claude</b> (Pro/Max), <b>ChatGPT</b> (Plus or higher) or <b>SuperGrok</b>.</div>
+<div><b>How to paste:</b> copy a whole dark box, click in PowerShell, <kbd>Ctrl</kbd>+<kbd>V</kbd> (or right-click), then <kbd>Enter</kbd>. One box at a time; wait for the <code>PS&gt;</code> prompt to come back before the next.</div></div></div>
+
+<div class="sec red"><h2><span class="n">1</span>Open PowerShell as Administrator</h2>
+Press <kbd>Win</kbd>+<kbd>X</kbd> &rarr; click <b>Terminal (Admin)</b> &rarr; click <b>Yes</b> on the &ldquo;allow changes&rdquo; box. The window title says <b>Administrator</b>.</div>
+
+<div class="sec red"><h2><span class="n">2</span>Install the toolkit <span class="tag">ADMIN window</span></h2>
+<div>a) Let PowerShell run signed scripts for your account:</div>
+<div class="cmd"><pre>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned -Force</pre><button type="button">Copy</button></div>
+<div>b) Install five tools in one paste (takes a few minutes; say <b>Yes</b> to any pop-up):</div>
+<div class="cmd"><pre>winget install -e --id Git.Git --accept-package-agreements --accept-source-agreements
+winget install -e --id Python.Python.3.13 --accept-package-agreements --accept-source-agreements
+winget install -e --id OpenJS.NodeJS.LTS --accept-package-agreements --accept-source-agreements
+winget install -e --id GitHub.cli --accept-package-agreements --accept-source-agreements
+winget install -e --id Obsidian.Obsidian --accept-package-agreements --accept-source-agreements</pre><button type="button">Copy</button></div>
+<div class="tools">
+<div class="tool"><b>Git</b>tracks changes; gives the AI a Bash shell</div><div class="tool"><b>Python 3</b>runs the myPKA scripts</div><div class="tool"><b>Node.js</b>runs many AI add-ons (MCP)</div><div class="tool"><b>GitHub CLI</b>proves the download is genuine</div><div class="tool"><b>Obsidian</b>the viewer for your files</div></div></div>
+
+<div class="sec orange"><h2><span class="n">3</span>Close it. Open a <u>normal</u> PowerShell and check <span class="tag" style="background:var(--green)">NORMAL window from here on</span></h2>
+Type <code>exit</code>, then <kbd>Win</kbd>+<kbd>X</kbd> &rarr; <b>Terminal</b> (not Admin). The fresh window sees the new tools. Each should print a version number:
+<div class="cmd" style="--c:var(--orange)"><pre>git --version; py -3 --version; node --version; gh --version</pre><button type="button">Copy</button></div></div>
+
+<div class="sec purple"><h2><span class="n">4</span>Install your AI helper: one, two or all three</h2>
+<div class="pick"><div><b>Claude Code</b><span class="small">Claude Pro / Max</span></div><div class="cmd"><pre>irm https://claude.ai/install.ps1 | iex</pre><button type="button">Copy</button></div></div>
+<div class="pick"><div><b>Codex</b><span class="small">ChatGPT Plus or higher</span></div><div class="cmd"><pre>irm https://chatgpt.com/codex/install.ps1 | iex</pre><button type="button">Copy</button></div></div>
+<div class="pick"><div><b>Grok Build</b><span class="small">SuperGrok</span></div><div class="cmd"><pre>irm https://x.ai/cli/install.ps1 | iex</pre><button type="button">Copy</button></div></div>
+<div>Then <b>close and reopen</b> PowerShell (normal) and check with <code>claude --version</code>, <code>codex --version</code> or <code>grok --version</code>.</div></div>
+
+<div class="sec teal"><h2><span class="n">5</span>Download myPKA and check it is genuine</h2>
+<div>a) Sign in to GitHub. Pick <b>GitHub.com</b> &rarr; <b>HTTPS</b> &rarr; <b>Login with a web browser</b>, then enter the code it shows:</div>
+<div class="cmd" style="--c:var(--teal)"><pre>gh auth login</pre><button type="button">Copy</button></div>
+<div>b) Download myPKA into your home folder:</div>
+<div class="cmd" style="--c:var(--teal)"><pre>cd $HOME
+curl.exe -L -o mypka.zip https://github.com/myICOR/myPKA/releases/latest/download/mypka.zip</pre><button type="button">Copy</button></div>
+<div>c) Check it. <b>Only continue if it prints that verification succeeded.</b> A red error means stop and ask for help:</div>
+<div class="cmd" style="--c:var(--teal)"><pre>gh attestation verify mypka.zip --repo myICOR/myPKA --signer-workflow myICOR/myPKA/.github/workflows/release-mypka.yml</pre><button type="button">Copy</button></div>
+<div>d) Unpack into <code>C:\Users\&lt;you&gt;\mypka</code> and step inside:</div>
+<div class="cmd" style="--c:var(--teal)"><pre>Expand-Archive mypka.zip -DestinationPath "$HOME\mypka"
+cd "$HOME\mypka"</pre><button type="button">Copy</button></div></div>
+
+<div class="sec green"><h2><span class="n">6</span>Start Larry and let him finish the setup</h2>
+<div>Still inside the mypka folder, start <b>the AI you installed</b>. The first time, it signs you in through your browser. Say yes when it asks whether to trust this folder.</div>
+<div class="pick"><div><b>If you have Claude</b></div><div class="cmd" style="--c:var(--green)"><pre>claude</pre><button type="button">Copy</button></div><div class="note">reads <code>AGENTS.md</code> by itself</div></div>
+<div class="pick"><div><b>If you have ChatGPT</b></div><div class="cmd" style="--c:var(--green)"><pre>codex</pre><button type="button">Copy</button></div><div class="note">choose <b>Sign in with ChatGPT</b>; reads <code>AGENTS.md</code> by itself</div></div>
+<div class="pick"><div><b>If you have Grok</b></div><div class="cmd" style="--c:var(--green)"><pre>Get-Content ADAPTER-PROMPT.md -Raw | Set-Clipboard; grok</pre><button type="button">Copy</button></div><div class="note">when it opens: <kbd>Ctrl</kbd>+<kbd>V</kbd>, <kbd>Enter</kbd></div></div>
+<div style="margin-top:2px">Then type <b>&ldquo;Who are you?&rdquo;</b> The answer should be <b>&ldquo;I&rsquo;m Larry, your AI Team orchestrator.&rdquo;</b> On a new folder Larry runs first-launch setup, offers a guided tour and offers to import what you already have. Say yes and follow along.</div></div>
+
+<div class="row">
+<div class="sec blue" style="flex:.8"><h2><span class="n">7</span>Open it in Obsidian</h2>
+Start <b>Obsidian</b> &rarr; <b>Open folder as vault</b> &rarr; pick <code>C:\Users\&lt;you&gt;\mypka</code> &rarr; <b>Trust author and enable plugins</b>.</div>
+<div class="sec orange"><h2>Every time after this</h2>
+Open <b>Terminal</b> (normal, never Admin):
+<div class="cmd" style="--c:var(--orange)"><pre>cd "$HOME\mypka"; claude</pre><button type="button">Copy</button></div>
+Use <code>codex</code> or <code>grok</code> instead if that is your AI. Started outside the folder, there is no Larry.</div>
+<div class="sec red" style="flex:1.45"><h2>If something goes wrong</h2>
+<ul><li><b>&ldquo;not recognized&rdquo;</b>: close and reopen PowerShell.</li><li><b>&ldquo;scripts is disabled&rdquo;</b>: redo step 2a.</li><li><code>python3</code> opens the Store: use <code>py -3</code>.</li><li>Red <b>&ldquo;Failed&rdquo;</b> lines in Larry&rsquo;s first answer: normal if vault health is OK.</li><li>Paste any red error into your AI and ask.</li></ul></div></div>
+
+<div class="foot"><span>🎁 Prepared by: <a class="ext" href="https://www.linkedin.com/in/darinspence">Darin Spence, linkedin.com/in/darinspence</a></span><span>Prepared 31 Oct 2026</span></div>
+<script>
+document.querySelectorAll('.cmd button').forEach(function(b){b.setAttribute('aria-label','Copy command');b.addEventListener('click',function(){var t=b.previousElementSibling.textContent;var done=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)};if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){})}});});
+</script>
+</body></html>
