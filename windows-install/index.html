@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>myPKA Windows Install</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>myICOR Scaffold Windows Install</title>
 <style>
 @page{size:Letter portrait;margin:0}
 *{box-sizing:border-box}
@@ -56,7 +56,7 @@ winget install -e --id OpenJS.NodeJS.LTS --accept-package-agreements --accept-so
 winget install -e --id GitHub.cli --accept-package-agreements --accept-source-agreements
 winget install -e --id Obsidian.Obsidian --accept-package-agreements --accept-source-agreements</pre><button type="button">Copy</button></div>
 <div class="tools">
-<div class="tool"><b>Git</b>tracks changes; gives the AI a Bash shell</div><div class="tool"><b>Python 3</b>runs the myPKA scripts</div><div class="tool"><b>Node.js</b>runs many AI add-ons (MCP)</div><div class="tool"><b>GitHub CLI</b>proves the download is genuine</div><div class="tool"><b>Obsidian</b>the viewer for your files</div></div></div>
+<div class="tool"><b>Git</b>tracks changes; gives the AI a Bash shell</div><div class="tool"><b>Python 3</b>runs the scaffold scripts</div><div class="tool"><b>Node.js</b>runs many AI add-ons (MCP)</div><div class="tool"><b>GitHub CLI</b>proves the download is genuine</div><div class="tool"><b>Obsidian</b>the viewer for your files</div></div></div>
 
 <div class="sec orange"><h2><span class="n">3</span>Close it. Open a <u>normal</u> PowerShell and check <span class="tag" style="background:var(--green)">NORMAL window from here on</span></h2>
 Type <code>exit</code>, then <kbd>Win</kbd>+<kbd>X</kbd> &rarr; <b>Terminal</b> (not Admin). The fresh window sees the new tools. Each should print a version number:
@@ -68,20 +68,20 @@ Type <code>exit</code>, then <kbd>Win</kbd>+<kbd>X</kbd> &rarr; <b>Terminal</b> 
 <div class="pick"><div><b>Grok Build</b><span class="small">SuperGrok</span></div><div class="cmd"><pre>irm https://x.ai/cli/install.ps1 | iex</pre><button type="button">Copy</button></div></div>
 <div>Then <b>close and reopen</b> PowerShell (normal) and check with <code>claude --version</code>, <code>codex --version</code> or <code>grok --version</code>.</div></div>
 
-<div class="sec teal"><h2><span class="n">5</span>Download myPKA and check it is genuine</h2>
+<div class="sec teal"><h2><span class="n">5</span>Download the myICOR Scaffold and check it is genuine</h2>
 <div>a) Sign in to GitHub. Pick <b>GitHub.com</b> &rarr; <b>HTTPS</b> &rarr; <b>Login with a web browser</b>, then enter the code it shows:</div>
 <div class="cmd" style="--c:var(--teal)"><pre>gh auth login</pre><button type="button">Copy</button></div>
-<div>b) Download myPKA into your home folder:</div>
+<div>b) Download the myICOR Scaffold into your home folder:</div>
 <div class="cmd" style="--c:var(--teal)"><pre>cd $HOME
 curl.exe -L -o mypka.zip https://github.com/myICOR/myPKA/releases/latest/download/mypka.zip</pre><button type="button">Copy</button></div>
 <div>c) Check it. <b>Only continue if it prints that verification succeeded.</b> A red error means stop and ask for help:</div>
 <div class="cmd" style="--c:var(--teal)"><pre>gh attestation verify mypka.zip --repo myICOR/myPKA --signer-workflow myICOR/myPKA/.github/workflows/release-mypka.yml</pre><button type="button">Copy</button></div>
-<div>d) Unpack into <code>C:\Users\&lt;you&gt;\mypka</code> and step inside:</div>
-<div class="cmd" style="--c:var(--teal)"><pre>Expand-Archive mypka.zip -DestinationPath "$HOME\mypka"
-cd "$HOME\mypka"</pre><button type="button">Copy</button></div></div>
+<div>d) Unpack into <code>C:\Users\&lt;you&gt;\myICOR</code> and step inside:</div>
+<div class="cmd" style="--c:var(--teal)"><pre>Expand-Archive mypka.zip -DestinationPath "$HOME\myICOR"
+cd "$HOME\myICOR"</pre><button type="button">Copy</button></div></div>
 
 <div class="sec green"><h2><span class="n">6</span>Start Larry and let him finish the setup</h2>
-<div>Still inside the mypka folder, start <b>the AI you installed</b>. The first time, it signs you in through your browser. Say yes when it asks whether to trust this folder.</div>
+<div>Still inside the myICOR folder, start <b>the AI you installed</b>. The first time, it signs you in through your browser. Say yes when it asks whether to trust this folder.</div>
 <div class="pick"><div><b>If you have Claude</b></div><div class="cmd" style="--c:var(--green)"><pre>claude</pre><button type="button">Copy</button></div><div class="note">reads <code>AGENTS.md</code> by itself</div></div>
 <div class="pick"><div><b>If you have ChatGPT</b></div><div class="cmd" style="--c:var(--green)"><pre>codex</pre><button type="button">Copy</button></div><div class="note">choose <b>Sign in with ChatGPT</b>; reads <code>AGENTS.md</code> by itself</div></div>
 <div class="pick"><div><b>If you have Grok</b></div><div class="cmd" style="--c:var(--green)"><pre>Get-Content ADAPTER-PROMPT.md -Raw | Set-Clipboard; grok</pre><button type="button">Copy</button></div><div class="note">when it opens: <kbd>Ctrl</kbd>+<kbd>V</kbd>, <kbd>Enter</kbd></div></div>
@@ -89,10 +89,10 @@ cd "$HOME\mypka"</pre><button type="button">Copy</button></div></div>
 
 <div class="row">
 <div class="sec blue" style="flex:.8"><h2><span class="n">7</span>Open it in Obsidian</h2>
-Start <b>Obsidian</b> &rarr; <b>Open folder as vault</b> &rarr; pick <code>C:\Users\&lt;you&gt;\mypka</code> &rarr; <b>Trust author and enable plugins</b>.</div>
+Start <b>Obsidian</b> &rarr; <b>Open folder as vault</b> &rarr; pick <code>C:\Users\&lt;you&gt;\myICOR</code> &rarr; <b>Trust author and enable plugins</b>.</div>
 <div class="sec orange"><h2>Every time after this</h2>
 Open <b>Terminal</b> (normal, never Admin):
-<div class="cmd" style="--c:var(--orange)"><pre>cd "$HOME\mypka"; claude</pre><button type="button">Copy</button></div>
+<div class="cmd" style="--c:var(--orange)"><pre>cd "$HOME\myICOR"; claude</pre><button type="button">Copy</button></div>
 Use <code>codex</code> or <code>grok</code> instead if that is your AI. Started outside the folder, there is no Larry.</div>
 <div class="sec red" style="flex:1.45"><h2>If something goes wrong</h2>
 <ul><li><b>&ldquo;not recognized&rdquo;</b>: close and reopen PowerShell.</li><li><b>&ldquo;scripts is disabled&rdquo;</b>: redo step 2a.</li><li><code>python3</code> opens the Store: use <code>py -3</code>.</li><li>Red <b>&ldquo;Failed&rdquo;</b> lines in Larry&rsquo;s first answer: normal if vault health is OK.</li><li>Paste any red error into your AI and ask.</li></ul></div></div>
