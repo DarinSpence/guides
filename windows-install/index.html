@@ -66,7 +66,9 @@ Type <code>exit</code>, then <kbd>Win</kbd>+<kbd>X</kbd> &rarr; <b>Terminal</b> 
 <div class="pick"><div><b>Claude Code</b><span class="small">Claude Pro / Max</span></div><div class="cmd"><pre>irm https://claude.ai/install.ps1 | iex</pre><button type="button">Copy</button></div></div>
 <div class="pick"><div><b>Codex</b><span class="small">ChatGPT Plus or higher</span></div><div class="cmd"><pre>irm https://chatgpt.com/codex/install.ps1 | iex</pre><button type="button">Copy</button></div></div>
 <div class="pick"><div><b>Grok Build</b><span class="small">SuperGrok</span></div><div class="cmd"><pre>irm https://x.ai/cli/install.ps1 | iex</pre><button type="button">Copy</button></div></div>
-<div>Then <b>close and reopen</b> PowerShell (normal) and check with <code>claude --version</code>, <code>codex --version</code> or <code>grok --version</code>.</div></div>
+<div>Then add the install folder to your PATH for this window, so the command is found right away:</div>
+<div class="cmd" style="--c:var(--purple)"><pre>$env:PATH = "$env:PATH;$env:USERPROFILE\.local\bin"</pre><button type="button">Copy</button></div>
+<div>Check with <code>claude --version</code>, <code>codex --version</code> or <code>grok --version</code>.</div></div>
 
 <div class="sec teal"><h2><span class="n">5</span>Download the myICOR Scaffold and check it is genuine</h2>
 <div>a) Sign in to GitHub. Pick <b>GitHub.com</b> &rarr; <b>HTTPS</b> &rarr; <b>Login with a web browser</b>, then enter the code it shows:</div>
