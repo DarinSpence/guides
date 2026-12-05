@@ -1,0 +1,190 @@
+<!doctype html>
+<!-- DRAFT 5 Dec 2026. Written on a Mac and Linux box, not on Windows. Test on a Windows 11 PC before sending to anyone: see the PR notes. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>myICOR Scaffold on Two Windows 11 PCs</title>
+<style>
+@page{size:Letter portrait;margin:0}
+*{box-sizing:border-box}
+:root{--ink:#1f2933;--mute:#52606d;--line:#cbd2d9;
+--blue:#2f5d8a;--blueb:#e6eef6;--green:#256a41;--greenb:#e4f3ea;--orange:#9a5205;--orangeb:#fdeedc;--purple:#6b4a9e;--purpleb:#efe9f8;--teal:#176a71;--tealb:#e0f3f4;--red:#a63a3a;--redb:#fbe9e9}
+html,body{margin:0;padding:0;background:#fff}body{width:auto}
+body{margin:0 auto;font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);font-size:8.6pt;line-height:1.22;position:relative;margin:0 auto}
+.head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:3px}
+h1{margin:0;font-size:17pt;white-space:nowrap;color:var(--blue)}.sub{color:var(--mute);font-size:8.8pt}
+.sec{border-radius:8px;padding:3px 9px 4px;margin-bottom:4px;border-left:6px solid var(--c);background:var(--b)}
+.sec h2{margin:0 0 2px;font-size:10.4pt;color:var(--c);display:flex;align-items:center;gap:6px}
+.n{flex:none;width:18px;height:18px;border-radius:50%;background:var(--c);color:#fff;font-size:9pt;display:inline-flex;align-items:center;justify-content:center}
+.tag{margin-left:auto;font-size:8pt;font-weight:700;color:#fff;background:var(--c);border-radius:10px;padding:1px 7px}
+.blue{--c:var(--blue);--b:var(--blueb)}.green{--c:var(--green);--b:var(--greenb)}.orange{--c:var(--orange);--b:var(--orangeb)}.purple{--c:var(--purple);--b:var(--purpleb)}.teal{--c:var(--teal);--b:var(--tealb)}.red{--c:var(--red);--b:var(--redb)}
+.row{display:flex;gap:6px}.row>*{flex:1;min-width:0}
+kbd{font-family:Consolas,Menlo,monospace;font-size:8.4pt;background:#fff;border:1px solid #9aa5b1;border-bottom-width:3px;border-radius:4px;padding:0 4px;white-space:nowrap}
+code{font-family:Consolas,Menlo,monospace;background:#fff;border:1px solid var(--line);border-radius:4px;padding:0 3px;font-size:8.4pt;white-space:nowrap}
+.cmd{display:flex;align-items:stretch;margin:2px 0;background:#1f2933;border-radius:5px;overflow:hidden;min-width:0}
+.cmd pre{flex:1;margin:0;padding:2px 7px;color:#f5f7fa;font-family:Consolas,Menlo,monospace;font-size:7.4pt;line-height:1.28;white-space:pre;overflow:hidden}
+.cmd button{flex:none;border:0;background:var(--c);color:#fff;font:700 8pt -apple-system,"Segoe UI",sans-serif;padding:0 8px;cursor:pointer}
+.cmd button:focus-visible{outline:2px solid #fff;outline-offset:-3px}
+.pick{display:grid;grid-template-columns:1.7in auto 1fr;gap:8px;align-items:center}
+.pick>div:first-child b{color:var(--c);margin-right:5px}
+.pick .note{font-size:8.2pt}
+.card{background:#fff;border:1.5px solid var(--c);border-radius:7px;padding:3px 7px 4px}
+.card b.t{color:var(--c);font-size:9.6pt;display:block}
+.small{font-size:8pt;color:var(--mute)}
+.tools{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:3px;font-size:8pt}
+.tool{background:#fff;border:1px solid var(--line);border-radius:6px;padding:2px 5px;line-height:1.15}.tool b{display:block;color:var(--c)}
+ul{margin:1px 0 0;padding-left:14px}li{margin-bottom:1px}
+ol{margin:1px 0 0;padding-left:15px}
+.foot{position:absolute;bottom:0.16in;left:0.38in;right:0.38in;font-size:8pt;color:var(--mute);border-top:1px solid var(--line);padding-top:2px;display:flex;justify-content:space-between}
+.ext{color:#0b57d0;text-decoration:underline;font-weight:700;white-space:nowrap}.ext svg{width:10px;height:10px;margin-right:2px;vertical-align:-1px}
+@media screen{body{height:auto;overflow:visible;min-height:0}.foot{position:static;margin-top:8px}.cmd pre{overflow-x:auto}}
+@media print{.cmd button{display:none}}
+@media screen and (max-width:780px){body{width:auto;min-height:0;padding:16px}.row{flex-direction:column}.tools{grid-template-columns:repeat(2,1fr)}.pick{grid-template-columns:1fr;gap:1px;margin-bottom:4px}.head{flex-wrap:wrap}h1{white-space:normal}.foot{position:static;margin-top:8px}}
+
+.page{width:8.5in;height:11in;overflow:hidden;padding:0.28in 0.36in 0.45in;position:relative;margin:0 auto;page-break-after:always;break-after:page}
+.page:last-of-type{page-break-after:auto;break-after:auto}
+.note2{font-size:8pt;color:var(--mute)}
+.cmd.tiny pre{font-size:7pt;line-height:1.2}
+table.t{border-collapse:collapse;width:100%;margin-top:2px}table.t td{vertical-align:top;padding:1px 6px 1px 0;border-top:1px solid #e4e7eb}table.t td:first-child{width:2.2in}
+@media screen{.page{height:auto;overflow:visible;min-height:0}}
+@media screen and (max-width:780px){.page{width:auto;padding:16px}}
+@media print{.page{margin:0}}
+</style></head><body>
+<div class="page"><div class="head"><h1>myICOR Scaffold on Two Windows 11 PCs</h1><span class="sub">about 30 min, one time</span></div><div class="sec blue"><h2>Before you start</h2><div class="row"><div><b>You need:</b> the <a class="ext" href="../windows-install/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M7 4.5l1.2-1.2a2.8 2.8 0 0 1 4 4L11 8.500M9 11.500l-1.2 1.2a2.8 2.800 0 0 1-4-4L5 7.500" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>Windows 11 Installation Guide</a> finished on <b>PC&nbsp;1</b> (it works and has your notes), a second Windows 11 PC (<b>PC&nbsp;2</b>), the same <a class="ext" href="https://github.com"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M7 4.5l1.2-1.2a2.8 2.8 0 0 1 4 4L11 8.500M9 11.500l-1.2 1.2a2.8 2.800 0 0 1-4-4L5 7.500" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>github.com</a> account on both, and the same AI plan on both. Turn on two-step login at <a class="ext" href="https://github.com/settings/security"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M7 4.5l1.2-1.2a2.8 2.8 0 0 1 4 4L11 8.500M9 11.500l-1.2 1.2a2.8 2.800 0 0 1-4-4L5 7.500" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>github.com/settings/security</a>.</div>
+<div><b>How it works:</b> your folder <code>C:\Users\<you>\myICOR</code> goes to a <b>private</b> repo on GitHub, and PC&nbsp;2 gets its own copy. You carry changes back and forth with <code>git pull</code> and <code>git push</code>. Same paste rules as the first guide, in a <u>normal</u> PowerShell.</div></div></div><div class="row"><div class="sec red"><h2>Two rules</h2><ul><li><b>One PC at a time.</b> Work on one PC, send your changes (push), then pick them up (pull) on the other. Never edit the same file on both PCs between syncs.</li><li><b>No client files.</b> A private repo is still a cloud copy. Keep tax returns, SSNs and bank logins out of the vault, or check your firm&rsquo;s data policy first. GitHub also refuses any file over 100&nbsp;MB.</li></ul></div><div class="sec orange"><h2>Why not OneDrive or Dropbox?</h2>Two sync tools on one folder can corrupt it. Tom and Paco say so in the Inner Circle, and Paco uses GitHub. Keep the folder in <code>C:\Users\<you></code>, as guide&nbsp;1 does, and not in Documents or Desktop if OneDrive backs them up.</div></div><div class="sec teal"><h2><span class="n">1</span>PC 1: Tell Git who you are <span class="small">(then close Obsidian and your AI)</span></h2><div>Put your own name and the email of your GitHub account in the two quotes, then paste all four lines:</div><div class="cmd" style="--c:var(--teal)"><pre>git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+git config --global core.longpaths true
+gh auth setup-git</pre><button type="button">Copy</button></div><div>Check that the folder is <u>not</u> inside OneDrive. It must say <b>OK</b>:</div><div class="cmd" style="--c:var(--teal)"><pre>$p = (Resolve-Path "$HOME\myICOR").Path
+if ($p -like "*OneDrive*") { "STOP: move the folder out of OneDrive" } else { "OK: not in OneDrive" }</pre><button type="button">Copy</button></div></div><div class="sec teal"><h2><span class="n">2</span>PC 1: Choose what is synced</h2><div>The <code>.gitignore</code> that came in the zip is written for myICOR&rsquo;s own repo. It would leave out your <b>daily notes, planner and plugins</b>. Replace it with this one. It keeps out passwords, plugin settings and this PC&rsquo;s own helper files. It adds <code>.gitattributes</code> so Windows does not change line endings.</div><div class="cmd" style="--c:var(--teal)"><pre>cd "$HOME\myICOR"
+@'
+# Keep out of GitHub: passwords and keys
+.env
+.env.local
+.claude/settings.local.json
+.obsidian/plugins/*/data.json
+
+# Each PC makes these for itself (scaffold-init.py apply). They hold that PC's own Python path
+.agents/skills/
+.claude/settings.json
+.codex/hooks.json
+.mypka/state/
+.mypka/sources.yaml
+.icor-for-life/*
+!.icor-for-life/VERSION
+!.icor-for-life/manifest.json
+!.icor-for-life/CHANGELOG.md
+!.icor-for-life/README.md
+
+# Window layout changes on every click and differs per PC
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+
+# Junk
+.DS_Store
+Thumbs.db
+desktop.ini
+__pycache__/
+*.pyc
+*.update
+'@ | Set-Content -Path .gitignore -Encoding ascii
+'* -text' | Set-Content -Path .gitattributes -Encoding ascii</pre><button type="button">Copy</button></div></div><div class="foot"><span>🎁 Prepared for MJ Accounting Group by: <a class="ext" href="https://www.linkedin.com/in/darinspence">linkedin.com/in/darinspence</a></span><span>Prepared 5 Dec 2026 · page 1 of 5</span></div></div>
+<div class="page"><div class="head"><h1>myICOR Scaffold on Two Windows 11 PCs</h1><span class="sub">PC 1 finish, then PC 2</span></div><div class="sec teal"><h2><span class="n">3</span>PC 1: Put the folder on GitHub as a private repo</h2><div>a) Stage everything and check no password file slipped in. It must say <b>OK</b>:</div><div class="cmd" style="--c:var(--teal)"><pre>cd "$HOME\myICOR"
+git init -b main
+git add -A
+$bad = git ls-files | Select-String -Pattern '(^|/)\.env', 'data\.json$'
+if ($bad) { "STOP, do not continue: $bad" } else { "OK: no passwords or keys staged" }</pre><button type="button">Copy</button></div><div>b) Save the first backup and create the private repo <code>myicor-vault</code>. The last line must show <b>&ldquo;visibility&rdquo;:&ldquo;PRIVATE&rdquo;</b>:</div><div class="cmd" style="--c:var(--teal)"><pre>git commit -m "First backup of my vault"
+gh repo create myicor-vault --private --source . --remote origin --push
+gh repo view --json visibility,url</pre><button type="button">Copy</button></div></div><div class="sec blue"><h2><span class="n">4</span>PC 2: Install the toolkit<span class="tag">same as guide 1</span></h2><div>Do <b>steps 1 to 4</b> of the <a class="ext" href="../windows-install/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M7 4.5l1.2-1.2a2.8 2.8 0 0 1 4 4L11 8.500M9 11.500l-1.2 1.2a2.8 2.800 0 0 1-4-4L5 7.500" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>Windows 11 Installation Guide</a> on PC&nbsp;2: admin window, the five tools, a normal window, your AI helper. <b>Stop before step 5.</b> Do not download the zip. Your vault comes from GitHub instead.</div></div><div class="sec blue"><h2><span class="n">5</span>PC 2: Sign in and download your vault</h2><div>a) Sign in to GitHub with the <b>same account</b>: <b>GitHub.com</b> &rarr; <b>HTTPS</b> &rarr; <b>Login with a web browser</b>:</div><div class="cmd" style="--c:var(--blue)"><pre>gh auth login</pre><button type="button">Copy</button></div><div>b) Same name and email as on PC&nbsp;1, then download the repo into the same folder name (about 25&nbsp;MB):</div><div class="cmd" style="--c:var(--blue)"><pre>git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+git config --global core.longpaths true
+gh auth setup-git
+gh repo clone myicor-vault "$HOME\myICOR"</pre><button type="button">Copy</button></div><div>c) Check the folder is not in OneDrive (the same line as step 1). Then it is a copy of PC&nbsp;1 on disk.</div></div><div class="sec green"><h2><span class="n">6</span>PC 2: Build this PC's own helper files</h2><div>The AI team&rsquo;s hooks and skill links hold <b>this PC&rsquo;s</b> Python path, so they are not synced. Make them here. <b>You</b> run this, not the AI. The second line must say <b>OK check</b>:</div><div class="cmd" style="--c:var(--green)"><pre>cd "$HOME\myICOR"
+py -3 "06 AI Team\AI Team Knowledge\Scripts\scaffold-init.py" apply
+py -3 "06 AI Team\AI Team Knowledge\Scripts\scaffold-init.py" check</pre><button type="button">Copy</button></div><div class="note2">Run it again after you upgrade Python, and after any myPKA update. (myPKA docs: README &ldquo;Updating&rdquo;, and <code>scaffold-init.py</code> notes.)</div></div><div class="sec green"><h2><span class="n">7</span>PC 2: Open it and say hello to Larry</h2><div>a) <b>Obsidian</b> &rarr; <b>Open folder as vault</b> &rarr; <code>C:\Users\<you>\myICOR</code> &rarr; <b>Trust author and enable plugins</b>.</div><div>b) Start your AI the way guide&nbsp;1 does:</div><div class="cmd" style="--c:var(--green)"><pre>cd "$HOME\myICOR"; codex</pre><button type="button">Copy</button></div><div>Use <code>claude</code> or <code>grok</code> if that is your AI. In <b>Codex</b>, type <code>/hooks</code> once and trust the guards (trust is saved per folder). Then ask <b>&ldquo;Who are you?&rdquo;</b> Larry should say he is your AI Team orchestrator. If he starts first-time setup again, say no.</div></div><div class="row"><div class="sec orange"><h2>Set these up again on PC 2</h2><ul><li>Plugin settings and sign-ins (Planner, Connect, Scaffold Check, Chat): they hold keys, so they do not sync.</li><li>Your <code>.env</code> file, if you have one: copy it by hand, never through GitHub.</li><li>MCP logins and AI sign-ins.</li></ul></div><div class="sec purple"><h2>What does sync</h2><ul><li>All notes, daily notes, planner, 05&nbsp;Assets.</li><li>Plugin code, templates and the AI team&rsquo;s files.</li><li>Your own <code>AGENTS.local.md</code> rule files.</li></ul></div></div><div class="sec blue"><h2>What myICOR covers, and what it does not</h2><div class="small">myPKA 7 has no sync tool and no checkpoint step for Git. Its <b>wrap up</b> (<code>/checkpoint</code>) writes the session log and closes tasks, and does not commit or push. myICOR&rsquo;s Inner Circle answers say &ldquo;use GitHub&rdquo; but give no steps. So the Git steps here are the plain Git way, not official myICOR. The scaffold facts (what is per PC, what <code>apply</code> does, the hook trust) come from the myPKA 7.0.2 files.</div></div><div class="foot"><span>🎁 Prepared for MJ Accounting Group by: <a class="ext" href="https://www.linkedin.com/in/darinspence">linkedin.com/in/darinspence</a></span><span>Prepared 5 Dec 2026 · page 2 of 5</span></div></div>
+<div class="page"><div class="head"><h1>myICOR Scaffold on Two Windows 11 PCs</h1><span class="sub">every day</span></div><div class="sec green"><h2>Every day: three boxes</h2><div class="small">Use these on whichever PC you sit down at. Open a normal PowerShell.</div><div><b>Start of work.</b> Pick up what the other PC sent. <code>## main...origin/main</code> with nothing after it means you are up to date:</div><div class="cmd" style="--c:var(--green)"><pre>cd "$HOME\myICOR"; git pull --rebase --autostash; git status -sb</pre><button type="button">Copy</button></div><div><b>End of work.</b> Tell your AI <b>&ldquo;wrap up&rdquo;</b> (it writes the session log). Close Obsidian and the AI. Then send everything to GitHub:</div><div class="cmd" style="--c:var(--green)"><pre>cd "$HOME\myICOR"; git add -A; git commit -m "End of session $(Get-Date -Format yyyy-MM-dd)"; git push; git status -sb</pre><button type="button">Copy</button></div><div><b>Are both PCs the same?</b> Run this on each PC. The first words after <code>git log</code> output (the short code) must match, and status must show no <code>ahead</code> or <code>behind</code>:</div><div class="cmd" style="--c:var(--green)"><pre>cd "$HOME\myICOR"; git fetch; git status -sb; git log -1 --format="%h %ad %s" --date=iso</pre><button type="button">Copy</button></div></div><div class="row"><div class="sec purple"><h2>Reading the status line</h2><table class="t"><tr><td><code>## main...origin/main</code></td><td>In sync. Nothing to do.</td></tr><tr><td><code>[ahead 2]</code></td><td>You have work GitHub does not. Run <code>git push</code>.</td></tr><tr><td><code>[behind 3]</code></td><td>The other PC sent work. Run <code>git pull --rebase --autostash</code>.</td></tr><tr><td><code>[ahead 1, behind 1]</code></td><td>Both PCs changed things. Pull, then push (box below).</td></tr><tr><td>lines starting <code>M</code>, <code>??</code></td><td>Unsaved-to-Git work on this PC. Run the End box.</td></tr></table></div><div class="sec orange"><h2>Switching PCs</h2><ol><li>On the PC you are leaving: <b>wrap up</b>, close Obsidian and AI, run the <b>End</b> box.</li><li>On the PC you are going to: run the <b>Start</b> box <u>before</u> you open Obsidian or your AI.</li><li>Never leave work unpushed on one PC and start editing on the other.</li></ol></div></div><div class="sec red"><h2>If something goes wrong</h2><table class="t">
+<tr><td><b>&ldquo;rejected &hellip; (fetch first)&rdquo;</b> or &ldquo;failed to push&rdquo;</td><td>The other PC pushed first. Nothing is lost. Run: <code>git pull --rebase --autostash; git push</code></td></tr>
+<tr><td><b>&ldquo;CONFLICT&rdquo;</b> in a pull</td><td>You and the other PC changed the same lines. Run <code>git status</code>, open each file marked <i>both modified</i>, find the <code><<<<<<<</code>, <code>=======</code>, <code>>>>>>>></code> lines, keep the text you want and delete those marker lines. Then run the box below. To undo the pull instead: <code>git rebase --abort</code>. Or paste the whole screen into your AI and ask.</td></tr>
+<tr><td><b>&ldquo;Please tell me who you are&rdquo;</b></td><td>Redo the name and email lines in step 1.</td></tr>
+<tr><td><b>Asks for a password, or &ldquo;authentication failed&rdquo;</b></td><td><code>gh auth login</code>, then <code>gh auth setup-git</code>.</td></tr>
+<tr><td><b>Larry&rsquo;s guards say nothing or fail after a pull</b></td><td>Redo step 6 on that PC.</td></tr>
+<tr><td><b>Updating myPKA</b></td><td>Do it on <b>one</b> PC only (README &ldquo;Updating&rdquo;), run the End box, then Start box and step 6 on the other PC.</td></tr>
+<tr><td><b>Never</b></td><td>Never use <code>git push --force</code> or <code>git reset --hard</code> unless someone who knows Git says so. They throw work away.</td></tr></table><div class="cmd" style="--c:var(--red)"><pre>git add -A; git rebase --continue; git push</pre><button type="button">Copy</button></div><div class="note2">After a conflict fix: this finishes the pull and sends the result.</div></div><div class="foot"><span>🎁 Prepared for MJ Accounting Group by: <a class="ext" href="https://www.linkedin.com/in/darinspence">linkedin.com/in/darinspence</a></span><span>Prepared 5 Dec 2026 · page 3 of 5</span></div></div>
+<div class="page"><div class="head"><h1>myICOR Scaffold on Two Windows 11 PCs</h1><span class="sub">optional</span></div><div class="sec purple"><h2>Optional: sync by itself every 15 minutes <span class="small" style="color:#fff;font-weight:700;background:var(--c);border-radius:10px;padding:1px 7px;margin-left:6px">not official myICOR</span></h2><div>Skip this until you have used the three boxes for a week. A small script runs every 15 minutes <b>on each PC</b> while you are signed in. It saves your changes as a Git commit (<code>auto-sync <UTC time> <PC name></code>), pulls, and pushes. It never forces anything. If it hits a conflict it stops, undoes the pull attempt, and writes <code>STOPPED.txt</code> instead of guessing. The One-PC rule still applies: it only makes the hand-off less likely to be forgotten.</div></div><div class="sec purple"><h2><span class="n">a</span>Save the script (on each PC, normal window)</h2><div class="cmd tiny" style="--c:var(--purple)"><pre>New-Item -ItemType Directory -Force -Path "$HOME\.myicor-sync" | Out-Null
+@'
+param([switch]$PullOnly)
+$Vault = Join-Path $HOME 'myICOR'
+$Dir   = Join-Path $HOME '.myicor-sync'
+$Log   = Join-Path $Dir 'sync.log'
+$Stop  = Join-Path $Dir 'STOPPED.txt'
+New-Item -ItemType Directory -Force -Path $Dir | Out-Null
+if ((Test-Path $Log) -and ((Get-Item $Log).Length -gt 200KB)) {
+  $keep = Get-Content $Log -Tail 200
+  Set-Content -Path $Log -Value $keep
+}
+function Say($m) {
+  Add-Content $Log ((Get-Date).ToUniversalTime().ToString('yyyy-MM-dd HH:mm:ss') + 'Z ' + $m)
+}
+function Run {
+  $out = & git -C $Vault @args 2>&1 | ForEach-Object { "$_" }
+  $script:rc = $LASTEXITCODE
+  $out
+}
+function Halt($why) {
+  $why = ($why -replace '\s+', ' ')
+  if ($why.Length -gt 300) { $why = $why.Substring(0, 300) + '...' }
+  Say "STOPPED: $why"
+  Set-Content $Stop "Sync stopped on $env:COMPUTERNAME. $why Delete this file after you fix it."
+  exit 1
+}
+
+if (Test-Path $Stop) { Say 'still stopped: nothing done'; exit 1 }
+$g = Join-Path $Vault '.git'
+if (-not (Test-Path $g)) { Halt "No Git repo at $Vault." }
+if ((Test-Path "$g\rebase-merge") -or (Test-Path "$g\rebase-apply") -or (Test-Path "$g\MERGE_HEAD")) {
+  Halt 'A merge or rebase is half done.'
+}
+
+if (-not $PullOnly) {
+  $null = Run add -A
+  $null = Run diff --cached --quiet
+  if ($script:rc -ne 0) {
+    $stamp = (Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm') + 'Z'
+    $o = Run commit -q -m "auto-sync $stamp $env:COMPUTERNAME"
+    if ($script:rc -ne 0) { Halt "Commit failed: $o" }
+    Say 'committed'
+  }
+}
+
+$o = Run pull --rebase --autostash
+if ($script:rc -ne 0) {
+  $null = Run rebase --abort
+  Halt "Pull failed (most likely a conflict): $o"
+}
+$bad = Run diff --name-only --diff-filter=U
+if ($bad) { Halt "Conflicted files: $bad" }
+
+if (-not $PullOnly) {
+  $ahead = Run rev-list --count '@{u}..HEAD'
+  if ($script:rc -eq 0 -and [int]"$ahead" -gt 0) {
+    $o = Run push
+    if ($script:rc -ne 0) {
+      $o = Run pull --rebase --autostash
+      if ($script:rc -ne 0) { $null = Run rebase --abort; Halt "Pull failed after a rejected push: $o" }
+      $o = Run push
+      if ($script:rc -ne 0) { Halt "Push failed: $o" }
+    }
+    Say 'pushed'
+  }
+}
+Say 'ok'
+'@ | Set-Content -Path "$HOME\.myicor-sync\sync-vault.ps1" -Encoding UTF8</pre><button type="button">Copy</button></div></div><div class="foot"><span>🎁 Prepared for MJ Accounting Group by: <a class="ext" href="https://www.linkedin.com/in/darinspence">linkedin.com/in/darinspence</a></span><span>Prepared 5 Dec 2026 · page 4 of 5</span></div></div>
+<div class="page"><div class="head"><h1>myICOR Scaffold on Two Windows 11 PCs</h1><span class="sub">optional, continued</span></div><div class="sec purple"><h2><span class="n">b</span>Test it once by hand</h2><div>It must print lines ending in <b>ok</b> and show no red text:</div><div class="cmd" style="--c:var(--purple)"><pre>powershell -NoProfile -File "$HOME\.myicor-sync\sync-vault.ps1"; Get-Content "$HOME\.myicor-sync\sync.log" -Tail 5</pre><button type="button">Copy</button></div></div><div class="sec purple"><h2><span class="n">c</span>Turn on the 15-minute timer</h2><div>Needs a normal window, not Admin. Do steps a to c on <b>each</b> PC:</div><div class="cmd" style="--c:var(--purple)"><pre>$act = New-ScheduledTaskAction -Execute 'powershell.exe' `
+  -Argument "-NoProfile -WindowStyle Hidden -File `"$HOME\.myicor-sync\sync-vault.ps1`""
+$trg = New-ScheduledTaskTrigger -Once -At (Get-Date).AddMinutes(1) -RepetitionInterval (New-TimeSpan -Minutes 15)
+$set = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries `
+  -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Minutes 10)
+Register-ScheduledTask -TaskName 'myICOR vault sync' -Action $act -Trigger $trg -Settings $set -Force | Out-Null</pre><button type="button">Copy</button></div></div><div class="sec purple"><h2><span class="n">d</span>Check, pause, remove</h2><div>Wait 20 minutes, then check. <code>LastTaskResult</code> 0 means the last run was fine:</div><div class="cmd" style="--c:var(--purple)"><pre>Get-ScheduledTaskInfo -TaskName 'myICOR vault sync' | Select-Object LastRunTime, LastTaskResult
+$s = "$HOME\.myicor-sync\STOPPED.txt"
+if (Test-Path $s) { Get-Content $s } else { "Sync is fine" }</pre><button type="button">Copy</button></div><div class="cmd" style="--c:var(--purple)"><pre>Disable-ScheduledTask -TaskName 'myICOR vault sync'      # pause
+Unregister-ScheduledTask -TaskName 'myICOR vault sync' -Confirm:$false      # remove</pre><button type="button">Copy</button></div></div><div class="sec red"><h2>If it says STOPPED</h2><ol><li>Read the text in <code>STOPPED.txt</code>. Fix it with the &ldquo;If something goes wrong&rdquo; box on page&nbsp;3.</li><li>Delete <code>$HOME\.myicor-sync\STOPPED.txt</code>. Until you do, the timer does nothing.</li></ol><div class="note2">The log is <code>$HOME\.myicor-sync\sync.log</code>. A PowerShell window may flash for a second each run. For a PC you only read on, add <code>-PullOnly</code> after <code>-File &hellip;sync-vault.ps1</code> in step c, and it never commits or pushes.</div></div><div class="foot"><span>🎁 Prepared for MJ Accounting Group by: <a class="ext" href="https://www.linkedin.com/in/darinspence">linkedin.com/in/darinspence</a></span><span>Prepared 5 Dec 2026 · page 5 of 5</span></div></div>
+<script>
+document.querySelectorAll('.cmd button').forEach(function(b){b.setAttribute('aria-label','Copy command');b.addEventListener('click',function(){var t=b.previousElementSibling.textContent;var done=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)};if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){})}});});
+</script>
+</body></html>
